@@ -151,3 +151,118 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+
+/* ===== 双开 / 草稿恢复 / 复查交接 ===== */
+.section-hint,
+.draft-hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.draft-hint {
+  background: #f1f6f3;
+  border-left: 3px solid var(--accent);
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin: 6px 0 10px;
+}
+.empty-hint {
+  color: var(--muted);
+  padding: 10px 0;
+}
+.record-title-row,
+.draft-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.record-site {
+  font-size: 1.05rem;
+}
+.record-note,
+.draft-note {
+  white-space: pre-wrap;
+  margin: 6px 0;
+}
+.record-meta {
+  display: block;
+  line-height: 1.5;
+}
+.record-actions {
+  margin-top: 10px;
+}
+.record-actions .btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: #edf2ef;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.draft-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: #fbfdfc;
+}
+.draft-card.archive-card {
+  border-style: dashed;
+  border-color: #bc7223;
+  background: #fdf7ef;
+}
+.draft-card .controls button {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.92rem;
+}
+button.danger {
+  color: #a22b28;
+  border-color: #e3b7b5;
+  background: #fdf1f0;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-saved {
+  background: #e2f0ea;
+  color: #166554;
+}
+.badge-editing {
+  background: #eef2f0;
+  color: #4d6367;
+}
+.badge-saving {
+  background: #fdf0dd;
+  color: #9a5a12;
+}
+.badge-fork {
+  background: #f7e6d2;
+  color: #8a4d12;
+}
+.fork-note,
+.review-state {
+  font-size: 0.86rem;
+  color: #8a4d12;
+  margin: 8px 0 0;
+}
+.review-state {
+  color: #166554;
+}
+@media (max-width: 520px) {
+  .record-actions .btn-link,
+  .record-actions button {
+    flex-grow: 1;
+    text-align: center;
+  }
+}

@@ -1,32 +1,43 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#166554"><title>田间巡检记录助手</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
+</head><body><main><header><a href="/inspection" id="open-inspection">田间巡检复查</a><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。同一草稿可在多个标签页分别保存不同点位，重复提交同一笔也不会产生重复记录；首次打开后可在离线状态下继续填写和保存。</p></header>
 <output id="status" aria-live="polite"></output><section>
   <h2>现场观察</h2>
-  <form id="form">
+  <form id="form" autocomplete="off">
     <label
       >点位名称<input
         id="site"
         required
         maxlength="80"
         autocomplete="off"
-        placeholder="例如：南坡二号样点" /></label
+        data-testid="site-input"
+        placeholder="例如：东垄 / 西垄" /></label
     ><label
-      >观察笔记<textarea id="note" required maxlength="3000"></textarea>
+      >观察笔记<textarea id="note" required maxlength="3000" data-testid="note-input" placeholder="记录作物长势、病虫害、现场判断等"></textarea>
     </label>
     <div class="controls">
-      <button id="locate" class="secondary" type="button">记录当前位置</button
-      ><small id="location"></small>
+      <button id="locate" class="secondary" type="button" data-testid="locate-button">记录当前位置</button
+      ><small id="location">尚未定位</small>
     </div>
-    <p><button>保存到本机</button></p>
+    <p class="draft-hint" id="draft-hint">未保存的笔记与坐标会自动留在本机，重开或双开都能续填。</p>
+    <p><button type="submit" data-testid="save-observation">保存到本机</button></p>
   </form>
+</section>
+<section aria-labelledby="drafts-title">
+  <div class="controls">
+    <h2 id="drafts-title">草稿与恢复</h2>
+    <button id="refresh-drafts" class="secondary" type="button" data-testid="refresh-drafts">刷新草稿</button>
+  </div>
+  <p class="section-hint">同一草稿在两处打开、或一笔保存回执未出现时，这里保留每一侧的现场笔记和坐标，可重新打开续填；只有已保存的记录才能送田间巡检复查。</p>
+  <div id="draft-items" data-testid="draft-list"></div>
 </section>
 <section>
   <div class="controls">
     <h2>本机日志</h2>
-    <button id="export" class="secondary">导出日志</button>
+    <button id="export" class="secondary" data-testid="export-button">导出日志</button>
   </div>
-  <div id="items"></div>
+  <p class="section-hint" id="log-summary" data-testid="log-summary">已保存的现场观察会显示在这里，导出只包含已保存记录。</p>
+  <div id="items" data-testid="log-list"></div>
 </section>
 </main><script type="module" src="./main.js"></script></body></html>

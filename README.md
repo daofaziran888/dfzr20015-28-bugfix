@@ -73,4 +73,12 @@ npm run build
 
 ## 工作台使用
 
-移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB（库 `field-notebook-v1` 的 `observations` 仓库），支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+
+手机标签页（/desk）的双开与重复提交约定：
+
+- 每份已保存观察使用独立记录主键（`obs_*`），不再借用草稿 id。同一恢复草稿在两个标签页分别改填东垄、西垄并保存时，两笔记录各自落盘、互不覆盖；同一草稿谱系出现分叉时，先保存一侧会进入「草稿与恢复」的冲突归档，笔记和坐标仍可一键恢复。
+- 保存内容的规范化指纹（点位+笔记+坐标）在 IndexedDB 上有唯一索引。同一笔保存因回执未出现而重复提交（连点、重开页面后再提交、跨标签并发）只会命中既有记录，最终一条；不同点位/内容的观察不受影响。
+- 未保存草稿持续写入 localStorage 草稿箱（`field-notebook:drafts-v1`，并镜像旧键 `field-notebook-draft`），重开可自动恢复 `saving` 草稿或从「草稿与恢复」继续填写；草稿不进入日志导出，也不能被复查领走。
+- 本机日志每条记录可「交给田间巡检复查」：交接写入 `field-notebook:review-handoffs` 发件箱并按观察 id 幂等；`/inspection` 页面打开时对账为一条 `desk-field-notebook` 巡检记录，复查人可在「查看原笔记与坐标」弹窗重新打开原笔记、坐标，并可据此办理补采。手机端重试发送或巡检页多次刷新都不会产生第二条复查。
+- 相关自动化测试：`npm test` 中的 `src/__tests__/desk-notebook.test.js`（存储幂等/双开/草稿恢复/交接）与 `src/__tests__/desk-reviews.test.ts`（巡检对账幂等）。
